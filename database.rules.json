@@ -22,7 +22,6 @@
         "address": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 255" },
         "latitude": { ".validate": "newData.isNumber() && newData.val() >= -90 && newData.val() <= 90" },
         "longitude": { ".validate": "newData.isNumber() && newData.val() >= -180 && newData.val() <= 180" },
-        "videoUrl": { ".validate": "newData.isString() && newData.val().length <= 500 && (newData.val() === '' || newData.val().matches(/^https?:\/\/.+/))" },
         "createdBy": { ".validate": "newData.isString()" },
         "createdAt": { ".validate": "newData.isNumber()" },
         "$other": { ".validate": false }

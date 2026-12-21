@@ -14,10 +14,10 @@ Halaman utama:
 
 | Halaman | Fungsi |
 | --- | --- |
-| Beranda | Feed vertikal acara (berlangsung dan akan datang). Setiap halaman bisa menampilkan foto atau video acara. |
+| Beranda | Feed vertikal acara (berlangsung dan akan datang). Setiap halaman menampilkan foto atau ilustrasi acara. |
 | Peta | Peta OpenStreetMap dengan penanda per kategori dan popup ringkasan acara. |
 | Daftar | Daftar acara dengan pencarian, filter status waktu, dan filter kategori. |
-| Tambah / Ubah | Form acara dengan validasi, pemilihan koordinat langsung dari peta, unggah foto, dan tautan video. |
+| Tambah / Ubah | Form acara dengan validasi, pemilihan koordinat langsung dari peta dan unggah foto. |
 
 Peran pengguna:
 
@@ -36,7 +36,6 @@ Peran disimpan di Firebase pada `users/{uid}/role`. Akun yang baru mendaftar oto
 - Firebase Realtime Database (`events`, `eventImages`, `users`)
 - Leaflet 1.9 dan tile OpenStreetMap, dijalankan di `react-native-webview`
 - `expo-image-picker` dan `expo-image-manipulator` untuk foto acara
-- `expo-video` untuk video latar pada feed
 - `react-native-svg`, `react-native-reanimated`, Font Awesome 6, Plus Jakarta Sans, Unbounded, Caveat
 
 ## Sumber data
@@ -44,7 +43,6 @@ Peran disimpan di Firebase pada `users/{uid}/role`. Akun yang baru mendaftar oto
 - Peta dasar: OpenStreetMap (&copy; OpenStreetMap contributors).
 - Data acara dan foto: dimasukkan pengguna lewat aplikasi dan disimpan di Firebase Realtime Database.
 - Data awal: 13 acara fiktif untuk uji tampilan yang dimasukkan langsung ke Firebase. Ini bukan jadwal acara yang sebenarnya. Foto Pameran Batik Imogiri: ANTARA Foto.
-- Video: tidak disimpan di Firebase. Pengguna mengisi tautan langsung ke berkas video.
 
 ## Tangkapan layar
 

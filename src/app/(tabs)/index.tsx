@@ -1,10 +1,9 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, Alert, FlatList, Image, Pressable, Share, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router, useFocusEffect } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { StatusBar } from 'expo-status-bar';
-import { useVideoPlayer, VideoView } from 'expo-video';
 
 import {
   CalendarBlankIcon,
@@ -40,13 +39,6 @@ export default function BerandaScreen() {
   const [selected, setSelected] = useState<EventItem | null>(null);
 
   const [focused, setFocused] = useState(true);
-  const [activeId, setActiveId] = useState<string | null>(null);
-
-  // Hanya halaman yang terlihat penuh yang memutar video.
-  const onViewable = useRef(({ viewableItems }: { viewableItems: { item: EventItem }[] }) => {
-    setActiveId(viewableItems[0]?.item.id ?? null);
-  }).current;
-  const viewability = useRef({ itemVisiblePercentThreshold: 80 }).current;
 
   // Ikon status bar dibuat terang hanya selama feed ini tampil.
   useFocusEffect(
@@ -87,8 +79,6 @@ export default function BerandaScreen() {
             keyExtractor={(item) => item.id}
             pagingEnabled
             decelerationRate="fast"
-            onViewableItemsChanged={onViewable}
-            viewabilityConfig={viewability}
             showsVerticalScrollIndicator={false}
             getItemLayout={(_, index) => ({ length: height, offset: height * index, index })}
             renderItem={({ item }) => (
@@ -96,7 +86,6 @@ export default function BerandaScreen() {
                 event={item}
                 height={height}
                 bottomInset={insets.bottom}
-                playing={focused && (activeId ?? feed[0]?.id) === item.id}
                 canEdit={canEditEvent(item, user, role)}
                 onDetail={() => setSelected(item)}
               />
@@ -127,12 +116,11 @@ type PageProps = {
   event: EventItem;
   height: number;
   bottomInset: number;
-  playing: boolean;
   canEdit: boolean;
   onDetail: () => void;
 };
 
-function FeedPage({ event, height, bottomInset, playing, canEdit, onDetail }: PageProps) {
+function FeedPage({ event, height, bottomInset, canEdit, onDetail }: PageProps) {
   const meta = CATEGORIES[event.category];
   const photo = useEventPhoto(event.id);
   const { width } = useWindowDimensions();
@@ -154,8 +142,7 @@ function FeedPage({ event, height, bottomInset, playing, canEdit, onDetail }: Pa
           </View>
         </>
       )}
-      {event.videoUrl !== '' && playing && <VideoLayer uri={event.videoUrl} />}
-      {(photo || event.videoUrl !== '') && (
+      {photo && (
         <>
           <LinearGradient colors={['rgba(10, 8, 30, 0.55)', 'rgba(10, 8, 30, 0)']} style={styles.shadeTop} pointerEvents="none" />
           <LinearGradient
@@ -211,26 +198,6 @@ function FeedPage({ event, height, bottomInset, playing, canEdit, onDetail }: Pa
         </View>
       </View>
     </Pressable>
-  );
-}
-
-/** Video latar: diputar berulang tanpa suara; foto/tanggal tetap tampil di bawahnya sampai video siap. */
-function VideoLayer({ uri }: { uri: string }) {
-  const player = useVideoPlayer(uri, (p) => {
-    p.loop = true;
-    p.muted = true;
-    p.play();
-  });
-  useEffect(() => () => player.pause(), [player]);
-  return (
-    <VideoView
-      player={player}
-      style={styles.media}
-      contentFit="cover"
-      nativeControls={false}
-      surfaceType="textureView"
-      pointerEvents="none"
-    />
   );
 }
 

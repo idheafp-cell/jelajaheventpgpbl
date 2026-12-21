@@ -20,8 +20,6 @@ export type EventItem = {
   latitude: number;
   longitude: number;
   createdBy: string;
-  /** Tautan video (mp4/HLS) untuk feed Beranda; kosong jika tidak ada */
-  videoUrl: string;
 };
 
 /** Nilai form event (semua string, seperti isi TextInput). */
@@ -36,7 +34,6 @@ export type EventFormValues = {
   address: string;
   latitude: string;
   longitude: string;
-  videoUrl: string;
 };
 
 export const EMPTY_FORM: EventFormValues = {
@@ -50,7 +47,6 @@ export const EMPTY_FORM: EventFormValues = {
   address: '',
   latitude: '',
   longitude: '',
-  videoUrl: '',
 };
 
 // ---------- Tanggal ----------
@@ -169,7 +165,6 @@ function normalize(id: string, raw: any): EventItem | null {
     latitude,
     longitude,
     createdBy: typeof raw.createdBy === 'string' ? raw.createdBy : '',
-    videoUrl: typeof raw.videoUrl === 'string' ? raw.videoUrl : '',
   };
 }
 
@@ -247,10 +242,6 @@ export function validateEventForm(v: EventFormValues): string[] {
   if (!address) errors.push('Alamat wajib diisi.');
   else if (address.length > 255) errors.push('Alamat maksimal 255 karakter.');
 
-  const video = v.videoUrl.trim();
-  if (video && !/^https?:\/\/\S+$/i.test(video)) errors.push('Tautan video harus diawali http:// atau https://.');
-  else if (video.length > 500) errors.push('Tautan video maksimal 500 karakter.');
-
   const lat = Number(v.latitude);
   const lng = Number(v.longitude);
   if (!v.latitude.trim() || !Number.isFinite(lat)) errors.push('Latitude wajib berupa angka.');
@@ -281,7 +272,6 @@ export function formToPayload(v: EventFormValues) {
     address: v.address.trim(),
     latitude: Number(v.latitude),
     longitude: Number(v.longitude),
-    videoUrl: v.videoUrl.trim(),
   };
 }
 
@@ -297,6 +287,5 @@ export function eventToForm(e: EventItem): EventFormValues {
     address: e.address,
     latitude: String(e.latitude),
     longitude: String(e.longitude),
-    videoUrl: e.videoUrl,
   };
 }

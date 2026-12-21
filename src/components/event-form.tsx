@@ -120,18 +120,6 @@ export function EventForm({ initial, submitLabel, savedPhoto = null, onSubmit }:
         </View>
       </Field>
 
-      <Field label="Tautan video (opsional)">
-        <TextInput
-          style={styles.input}
-          value={values.videoUrl}
-          onChangeText={(t) => set('videoUrl', t)}
-          placeholder="https://.../video.mp4"
-          placeholderTextColor="#9aa5a5"
-          autoCapitalize="none"
-          keyboardType="url"
-        />
-      </Field>
-
       <Field label="Deskripsi *">
         <TextInput
           style={[styles.input, styles.textarea]}
