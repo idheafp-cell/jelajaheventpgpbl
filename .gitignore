@@ -41,3 +41,13 @@ example
 # generated native folders
 /ios
 /android
+
+# alat bantu AI lokal
+.agents/
+skills-lock.json
+
+# dokumen responsi (poster dan presentasi), disimpan lokal dulu
+docs/poster-a3.*
+docs/presentasi-responsi.pptx
+docs/cheatsheet-kode.pptx
+docs/CHEATSHEET.md

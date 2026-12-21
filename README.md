@@ -1,56 +1,86 @@
-# Welcome to your Expo app 👋
+# Jelajah Event
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplikasi seluler untuk menemukan acara kuliner, musik, olahraga, dan budaya di Daerah Istimewa Yogyakarta lewat feed dan peta.
 
-## Get started
+Produk akhir Responsi Praktikum Pemrograman Geospasial: Perangkat Bergerak Lanjut (PGPBL) 2026, Sarjana Terapan Sistem Informasi Geografis, Sekolah Vokasi, Universitas Gadjah Mada.
 
-1. Install dependencies
+Pembuat: Idhea Fasih Pratiwi
 
-   ```bash
-   npm install
-   ```
+## Deskripsi produk
 
-2. Start the app
+Informasi acara di Yogyakarta tersebar di banyak akun media sosial. Jelajah Event mengumpulkannya dalam satu aplikasi, lengkap dengan lokasi pada peta.
 
-   ```bash
-   npx expo start
-   ```
+Halaman utama:
 
-In the output, you'll find options to open the app in a
+| Halaman | Fungsi |
+| --- | --- |
+| Beranda | Feed vertikal acara (berlangsung dan akan datang). Setiap halaman bisa menampilkan foto atau video acara. |
+| Peta | Peta OpenStreetMap dengan penanda per kategori dan popup ringkasan acara. |
+| Daftar | Daftar acara dengan pencarian, filter status waktu, dan filter kategori. |
+| Tambah / Ubah | Form acara dengan validasi, pemilihan koordinat langsung dari peta, unggah foto, dan tautan video. |
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Peran pengguna:
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+| Peran | Lihat | Tambah | Ubah dan hapus |
+| --- | --- | --- | --- |
+| Tamu | Ya | - | - |
+| Kontributor | Ya | Ya | Hanya acara miliknya |
+| Admin | Ya | Ya | Semua acara |
 
-## Get a fresh project
+Peran disimpan di Firebase pada `users/{uid}/role`. Akun yang baru mendaftar otomatis menjadi kontributor. Peran admin diberikan dengan mengubah nilai tersebut langsung di Firebase Console.
 
-When you're ready, run:
+## Komponen pembangun
+
+- Expo SDK 58, React Native 0.88, Expo Router (tab native), TypeScript
+- Firebase Authentication (email dan kata sandi)
+- Firebase Realtime Database (`events`, `eventImages`, `users`)
+- Leaflet 1.9 dan tile OpenStreetMap, dijalankan di `react-native-webview`
+- `expo-image-picker` dan `expo-image-manipulator` untuk foto acara
+- `expo-video` untuk video latar pada feed
+- `react-native-svg`, `react-native-reanimated`, Font Awesome 6, Plus Jakarta Sans, Unbounded, Caveat
+
+## Sumber data
+
+- Peta dasar: OpenStreetMap (&copy; OpenStreetMap contributors).
+- Data acara dan foto: dimasukkan pengguna lewat aplikasi dan disimpan di Firebase Realtime Database.
+- Data awal: 13 acara fiktif untuk uji tampilan yang dimasukkan langsung ke Firebase. Ini bukan jadwal acara yang sebenarnya. Foto Pameran Batik Imogiri: ANTARA Foto.
+- Video: tidak disimpan di Firebase. Pengguna mengisi tautan langsung ke berkas video.
+
+## Tangkapan layar
+
+Tangkapan layar diambil dari pratinjau aplikasi. Tampilan di perangkat bisa sedikit berbeda.
+
+| Pengantar | Beranda | Peta |
+| --- | --- | --- |
+| ![Pengantar](docs/screenshots/welcome-1.png) | ![Beranda](docs/screenshots/beranda.png) | ![Peta](docs/screenshots/peta-map.png) |
+
+| Daftar | Masuk |
+| --- | --- |
+| ![Daftar](docs/screenshots/daftar.png) | ![Masuk](docs/screenshots/login.png) |
+
+## Menjalankan proyek
+
+Prasyarat: Node.js, akun Firebase dengan Authentication (Email/Password) dan Realtime Database aktif.
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Buka dengan Expo Go (Android atau iOS) lewat kode QR. Konfigurasi Firebase ada di `src/lib/firebase.ts`.
 
-### Other setup steps
+Aturan keamanan database ada di `database.rules.json`. Salin isinya ke Firebase Console, menu Realtime Database, tab Rules, lalu Publish.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Struktur kode
 
-## Learn more
+```
+src/app/(tabs)/    index (Beranda), peta, daftar, tambah
+src/app/event/     ubah acara
+src/app/login.tsx  masuk dan daftar
+src/app/welcome.tsx  layar pengantar
+src/components/    peta (osm-map, osm-html), form acara, filter, ikon
+src/lib/           data acara (events.ts), akun (auth-context.tsx), foto, Firebase
+database.rules.json  aturan akses Firebase
+```
 
-To learn more about developing your project with Expo, look at the following resources:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
