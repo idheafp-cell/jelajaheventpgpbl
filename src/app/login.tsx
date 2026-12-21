@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Stack, router } from 'expo-router';
 
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
+import { Button } from '@/components/jelajah-ui';
+import { Palette, Font } from '@/constants/jelajah';
 import { useAuth } from '@/lib/auth-context';
 
 function messageFor(code?: string): string {
@@ -11,11 +11,11 @@ function messageFor(code?: string): string {
     case 'auth/invalid-credential':
     case 'auth/wrong-password':
     case 'auth/user-not-found':
-      return 'Email atau password salah.';
+      return 'Email atau kata sandi tidak sesuai.';
     case 'auth/email-already-in-use':
       return 'Email sudah terdaftar. Silakan masuk.';
     case 'auth/weak-password':
-      return 'Password minimal 6 karakter.';
+      return 'Kata sandi minimal 6 karakter.';
     case 'auth/invalid-email':
       return 'Format email tidak valid.';
     case 'auth/network-request-failed':
@@ -36,7 +36,7 @@ export default function LoginScreen() {
 
   const submit = async () => {
     if (!email.trim() || !password) {
-      Alert.alert('Data belum lengkap', 'Isi email dan password terlebih dahulu.');
+      Alert.alert('Data belum lengkap', 'Isi email dan kata sandi terlebih dahulu.');
       return;
     }
     setBusy(true);
@@ -55,99 +55,77 @@ export default function LoginScreen() {
   };
 
   return (
-    <ThemedView style={styles.container}>
+    <ScrollView style={styles.page} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
       <Stack.Screen options={{ title: mode === 'login' ? 'Masuk' : 'Daftar' }} />
 
-      {user ? (
-        <ThemedText style={styles.note}>Anda sudah masuk sebagai {user.email}.</ThemedText>
-      ) : null}
+      <Text style={styles.title}>{mode === 'login' ? 'Masuk ke akunmu' : 'Buat akun kontributor'}</Text>
+      <Text style={styles.note}>Dengan akun, kamu bisa menambah acara dan mengubah acara buatanmu.</Text>
 
-      <ThemedText style={styles.label}>Email</ThemedText>
+      {user ? <Text style={styles.note}>Anda sudah masuk sebagai {user.email}.</Text> : null}
+
+      <Text style={styles.label}>Alamat email</Text>
       <TextInput
         style={styles.input}
         value={email}
         onChangeText={setEmail}
-        placeholder="nama@contoh.com"
+        placeholder="nama@email.com"
+        placeholderTextColor="#9aa5a5"
         autoCapitalize="none"
         autoCorrect={false}
         keyboardType="email-address"
         editable={!busy}
       />
 
-      <ThemedText style={styles.label}>Password</ThemedText>
+      <Text style={styles.label}>Kata sandi</Text>
       <TextInput
         style={styles.input}
         value={password}
         onChangeText={setPassword}
         placeholder="Minimal 6 karakter"
+        placeholderTextColor="#9aa5a5"
         secureTextEntry
         editable={!busy}
       />
 
-      {busy ? (
-        <ActivityIndicator style={styles.button} />
-      ) : (
-        <Pressable style={styles.button} onPress={submit}>
-          <ThemedText style={styles.buttonText}>
-            {mode === 'login' ? 'Masuk' : 'Daftar sebagai Kontributor'}
-          </ThemedText>
-        </Pressable>
-      )}
+      <Button
+        title={mode === 'login' ? 'Masuk' : 'Daftar sebagai kontributor'}
+        onPress={submit}
+        loading={busy}
+        style={styles.submit}
+      />
+      <Link onPress={() => setMode(mode === 'login' ? 'register' : 'login')}>
+        {mode === 'login' ? 'Belum punya akun? Daftar' : 'Sudah punya akun? Masuk'}
+      </Link>
+      <Link onPress={() => router.replace('/')}>Lanjut sebagai tamu</Link>
+      <Link onPress={() => router.replace('/welcome')}>Lihat perkenalan lagi</Link>
+    </ScrollView>
+  );
+}
 
-      <Pressable
-        style={styles.link}
-        onPress={() => setMode(mode === 'login' ? 'register' : 'login')}>
-        <ThemedText style={styles.linkText}>
-          {mode === 'login' ? 'Belum punya akun? Daftar' : 'Sudah punya akun? Masuk'}
-        </ThemedText>
-      </Pressable>
-
-      <Pressable style={styles.link} onPress={() => router.replace('/')}>
-        <ThemedText style={styles.linkText}>Lanjut sebagai tamu</ThemedText>
-      </Pressable>
-    </ThemedView>
+function Link({ onPress, children }: { onPress: () => void; children: string }) {
+  return (
+    <Pressable onPress={onPress} style={styles.link} accessibilityRole="button">
+      <Text style={styles.linkText}>{children}</Text>
+    </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 20,
-    gap: 8,
-  },
-  note: {
-    marginBottom: 12,
-  },
-  label: {
-    fontWeight: '600',
-    marginTop: 8,
-  },
+  page: { flex: 1, backgroundColor: Palette.bg },
+  content: { padding: 20, gap: 8, paddingBottom: 40 },
+  title: { fontFamily: Font.display, fontSize: 22, lineHeight: 30, color: Palette.ink },
+  note: { fontFamily: Font.regular, color: Palette.inkSoft, marginBottom: 8 },
+  label: { fontSize: 13, fontFamily: Font.bold, color: Palette.inkSoft, marginTop: 6 },
   input: {
-    height: 44,
+    height: 46,
     borderWidth: 1,
-    borderColor: '#9aa5b1',
-    borderRadius: 8,
+    borderColor: Palette.line,
+    borderRadius: 10,
     paddingHorizontal: 12,
-    color: '#000000',
-    backgroundColor: '#ffffff',
+    backgroundColor: Palette.white,
+    color: Palette.ink,
   },
-  button: {
-    marginTop: 20,
-    height: 48,
-    borderRadius: 8,
-    backgroundColor: '#0275d8',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  buttonText: {
-    color: '#ffffff',
-    fontWeight: '700',
-  },
-  link: {
-    alignItems: 'center',
-    paddingVertical: 10,
-  },
-  linkText: {
-    color: '#0275d8',
-  },
+  submit: { marginTop: 14 },
+  link: { alignSelf: 'center', padding: 10 },
+  linkText: { color: Palette.accentDark, fontFamily: Font.medium },
 });

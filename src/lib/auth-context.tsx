@@ -11,15 +11,6 @@ import { auth, db } from './firebase';
 
 export type Role = 'guest' | 'contributor' | 'admin';
 
-export type EventItem = {
-  id: string;
-  name?: string;
-  description?: string;
-  coordinates?: string;
-  accuration?: string;
-  createdBy?: string;
-};
-
 type AuthContextValue = {
   user: User | null;
   role: Role;
@@ -89,7 +80,7 @@ export function useAuth(): AuthContextValue {
 
 /** Admin bisa mengedit semua event. Kontributor hanya event yang dia buat sendiri. */
 export function canEditEvent(
-  item: Pick<EventItem, 'createdBy'>,
+  item: { createdBy?: string },
   user: User | null,
   role: Role
 ): boolean {
