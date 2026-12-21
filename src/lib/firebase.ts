@@ -2,7 +2,6 @@ import { getApp, getApps, initializeApp } from 'firebase/app';
 import { getAuth, initializeAuth, type Auth, type Persistence } from 'firebase/auth';
 import { getDatabase } from 'firebase/database';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Platform } from 'react-native';
 
 // getReactNativePersistence hanya ada di build React Native firebase/auth,
 // tidak tercantum di tipe publik, jadi diambil lewat require dengan tipe manual.
@@ -25,9 +24,6 @@ export const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 export const db = getDatabase(app);
 
 function createAuth(): Auth {
-  if (Platform.OS === 'web') {
-    return getAuth(app);
-  }
   try {
     // Simpan sesi login di perangkat supaya tidak logout setiap aplikasi dibuka ulang.
     return initializeAuth(app, {
