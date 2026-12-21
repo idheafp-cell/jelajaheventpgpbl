@@ -1,0 +1,24 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('users/' + auth.uid + '/role').val() === 'admin')",
+        ".write": "auth != null && (root.child('users/' + auth.uid + '/role').val() === 'admin' || (auth.uid === $uid && !data.exists() && newData.child('role').val() === 'contributor'))",
+        ".validate": "newData.hasChildren(['role']) && newData.child('role').val() === 'contributor' || newData.child('role').val() === 'admin' || !newData.exists()"
+      }
+    },
+    "points": {
+      ".read": true,
+      "$pointId": {
+        ".write": "auth != null && (root.child('users/' + auth.uid + '/role').val() === 'admin' || (!data.exists() ? newData.child('createdBy').val() === auth.uid : (data.child('createdBy').val() === auth.uid && (!newData.exists() || newData.child('createdBy').val() === auth.uid))))",
+        ".validate": "newData.hasChildren(['name', 'coordinates', 'createdBy']) || !newData.exists()",
+        "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120" },
+        "description": { ".validate": "newData.isString() && newData.val().length <= 2000" },
+        "coordinates": { ".validate": "newData.isString() && newData.val().length <= 60" },
+        "accuration": { ".validate": "newData.isString() && newData.val().length <= 30" },
+        "createdBy": { ".validate": "newData.isString()" },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}
