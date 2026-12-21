@@ -1,7 +1,9 @@
 import { Image } from 'expo-image';
 import * as SplashScreen from 'expo-splash-screen';
 import { useState } from 'react';
-import { Dimensions, StyleSheet, View } from 'react-native';
+import { Dimensions, StyleSheet, Text, View } from 'react-native';
+
+import { Font, Palette } from '@/constants/jelajah';
 import Animated, { Easing, Keyframe } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
@@ -33,7 +35,7 @@ export function AnimatedSplashOverlay() {
     },
   });
 
-  const image = <Image style={styles.image} source={require('@/assets/images/expo-logo.png')} />;
+  const image = <Text style={styles.splashTitle}>Jelajah Event</Text>;
 
   return animate ? (
     <Animated.View
@@ -138,9 +140,14 @@ const styles = StyleSheet.create({
     height: 128,
     position: 'absolute',
   },
+  splashTitle: {
+    fontFamily: Font.display,
+    fontSize: 28,
+    color: Palette.ink,
+  },
   splashOverlay: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: '#208AEF',
+    backgroundColor: Palette.bg,
     alignItems: 'center',
     justifyContent: 'center',
     zIndex: 1000,

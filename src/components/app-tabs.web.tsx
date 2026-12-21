@@ -27,14 +27,14 @@ export default function AppTabs() {
           <TabTrigger name="home" href="/" asChild>
             <TabButton>Home</TabButton>
           </TabTrigger>
-          <TabTrigger name="lokasi" href="/lokasi" asChild>
-            <TabButton>Daftar</TabButton>
-          </TabTrigger>
-          <TabTrigger name="gmap" href="/gmap" asChild>
+          <TabTrigger name="peta" href="/peta" asChild>
             <TabButton>Peta</TabButton>
           </TabTrigger>
+          <TabTrigger name="daftar" href="/daftar" asChild>
+            <TabButton>Daftar</TabButton>
+          </TabTrigger>
           {user && (
-            <TabTrigger name="forminputlocation" href="/forminputlocation" asChild>
+            <TabTrigger name="tambah" href="/tambah" asChild>
               <TabButton>Tambah</TabButton>
             </TabTrigger>
           )}
