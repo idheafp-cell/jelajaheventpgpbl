@@ -17,7 +17,7 @@ Halaman utama:
 | Beranda | Feed vertikal acara (berlangsung dan akan datang). Setiap halaman menampilkan foto atau ilustrasi acara. |
 | Peta | Peta OpenStreetMap dengan penanda per kategori dan popup ringkasan acara. |
 | Daftar | Daftar acara dengan pencarian, filter status waktu, dan filter kategori. |
-| Tambah / Ubah | Form acara dengan validasi, pemilihan koordinat langsung dari peta dan unggah foto. |
+| Tambah / Ubah | Form acara dengan validasi, pemilihan tanggal dan jam lewat kalender, pemilihan koordinat langsung dari peta, dan unggah foto. |
 
 Peran pengguna:
 
