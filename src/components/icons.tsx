@@ -22,6 +22,8 @@ export const MapTrifoldIcon = solid('map');
 export const PencilSimpleIcon = solid('pen');
 export const PlusIcon = solid('plus');
 export const ShareNetworkIcon = solid('share-nodes');
+export const ClockIcon = solid('clock');
+export const XMarkIcon = solid('xmark');
 export const SquaresFourIcon = solid('table-cells-large');
 
 const CATEGORY_ICONS = {

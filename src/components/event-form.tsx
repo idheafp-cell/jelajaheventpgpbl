@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { Alert, Image, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
+import { DateField } from '@/components/date-field';
 import { CategoryDock } from '@/components/filter-tabs';
 import { Button } from '@/components/jelajah-ui';
 import { OsmMap } from '@/components/osm-map';
+import { TimeField } from '@/components/time-field';
 import { Palette, Font } from '@/constants/jelajah';
 import { pickEventPhoto } from '@/lib/event-photos';
 import { validateEventForm, type EventFormValues } from '@/lib/events';
@@ -135,38 +137,22 @@ export function EventForm({ initial, submitLabel, savedPhoto = null, onSubmit }:
       <View style={styles.row}>
         <View style={styles.half}>
           <Field label="Tanggal mulai *">
-            <TextInput
-              style={styles.input}
+            <DateField
               value={values.startDate}
-              onChangeText={(t) => set('startDate', t)}
-              placeholder="YYYY-MM-DD"
-              placeholderTextColor="#9aa5a5"
-              autoCapitalize="none"
+              onChange={(iso) =>
+                setValues((v) => ({ ...v, startDate: iso, endDate: !v.endDate || v.endDate < iso ? iso : v.endDate }))
+              }
             />
           </Field>
         </View>
         <View style={styles.half}>
           <Field label="Tanggal selesai *">
-            <TextInput
-              style={styles.input}
-              value={values.endDate}
-              onChangeText={(t) => set('endDate', t)}
-              placeholder="YYYY-MM-DD"
-              placeholderTextColor="#9aa5a5"
-              autoCapitalize="none"
-            />
+            <DateField value={values.endDate} minimumDate={values.startDate} onChange={(iso) => set('endDate', iso)} />
           </Field>
         </View>
       </View>
       <Field label="Waktu mulai (opsional)">
-        <TextInput
-          style={styles.input}
-          value={values.eventTime}
-          onChangeText={(t) => set('eventTime', t)}
-          placeholder="HH:mm, contoh 19:30"
-          placeholderTextColor="#9aa5a5"
-          autoCapitalize="none"
-        />
+        <TimeField value={values.eventTime} onChange={(time) => set('eventTime', time)} />
       </Field>
 
       <Text style={styles.section}>Di mana</Text>

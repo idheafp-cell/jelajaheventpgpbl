@@ -5,13 +5,13 @@ import {
   Pressable,
   StyleSheet,
   Text,
-  TextInput,
   View,
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
 import { ref, remove } from 'firebase/database';
 
+import { DateField } from '@/components/date-field';
 import { CategoryDock } from '@/components/filter-tabs';
 import { CalendarBlankIcon, CategoryIcon } from '@/components/icons';
 
@@ -168,27 +168,11 @@ export function EventFilterBar({ value, onChange, collapsibleDates }: FilterBarP
           <View style={styles.dateRow}>
             <View style={styles.dateField}>
               <Text style={styles.dateLabel}>Dari</Text>
-              <TextInput
-                style={styles.dateInput}
-                value={from}
-                onChangeText={setFrom}
-                placeholder="YYYY-MM-DD"
-                placeholderTextColor="#9aa5a5"
-                autoCapitalize="none"
-                autoCorrect={false}
-              />
+              <DateField value={from} onChange={setFrom} height={42} placeholder="Pilih" />
             </View>
             <View style={styles.dateField}>
               <Text style={styles.dateLabel}>Sampai</Text>
-              <TextInput
-                style={styles.dateInput}
-                value={to}
-                onChangeText={setTo}
-                placeholder="YYYY-MM-DD"
-                placeholderTextColor="#9aa5a5"
-                autoCapitalize="none"
-                autoCorrect={false}
-              />
+              <DateField value={to} onChange={setTo} minimumDate={from} height={42} placeholder="Pilih" />
             </View>
           </View>
           <View style={styles.dateActions}>
@@ -237,15 +221,6 @@ const styles = StyleSheet.create({
   dateRow: { flexDirection: 'row', gap: 10 },
   dateField: { flex: 1, gap: 4 },
   dateLabel: { fontSize: 12, fontFamily: Font.bold, color: Palette.inkSoft },
-  dateInput: {
-    height: 42,
-    borderWidth: 1,
-    borderColor: Palette.line,
-    borderRadius: 12,
-    paddingHorizontal: 12,
-    backgroundColor: Palette.white,
-    color: Palette.ink,
-  },
   dateActions: { flexDirection: 'row', gap: 8 },
   errorText: { color: Palette.danger, fontFamily: Font.regular, fontSize: 13 },
 
